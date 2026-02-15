@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Family Chat Login</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    width:320px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.login{
+    background:#667eea;
+    color:white;
+}
+
+.register{
+    background:#48bb78;
+    color:white;
+}
+
+button:hover{
+    opacity:0.9;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Family Chat</h2>
+
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button class="login" onclick="login()">Login</button>
+<button class="register" onclick="register()">Register</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+const supabase = window.supabase.createClient(
+"https://tfrhkrftumiwbbqkkja.supabase.co",
+"sb_publishable_joFw-EenVxPzHFTcErbE7Q_FiREO68S"
+);
+
+async function register(){
+
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+
+const { error } = await supabase.auth.signUp({
+email: email,
+password: password
+});
+
+if(error){
+document.getElementById("msg").innerText = error.message;
+}else{
+document.getElementById("msg").innerText = "Register berhasil! Silakan login.";
+}
+
+}
+
+async function login(){
+
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+
+const { error } = await supabase.auth.signInWithPassword({
+email: email,
+password: password
+});
+
+if(error){
+document.getElementById("msg").innerText = error.message;
+}else{
+window.location.href = "dashboard.html";
+}
+
+}
+
+</script>
+
+</body>
+</html>
